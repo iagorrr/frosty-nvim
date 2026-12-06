@@ -37,53 +37,58 @@
       # nvim-treesitter keeps its queries under `runtime/` instead of the plugin root
       treesitterParsers = [allTreesitterParsers "${inputs.nvim-treesitter}/runtime"];
 
-      runtimeDeps = with pkgs; [
-        #wl-clipboard # Replace with `xclip` for X11 support
-        ripgrep
-        fd
+      runtimeDeps = with pkgs;
+        [
+          ripgrep
+          fd
 
-        biome
+          biome
 
-        lua-language-server
-        stylua
+          lua-language-server
+          stylua
 
-        nil
-        alejandra
+          nil
+          alejandra
 
-        basedpyright
-        ruff
+          basedpyright
+          ruff
 
-        rust-analyzer
-        rustfmt
+          rust-analyzer
+          rustfmt
 
-        bash-language-server
-        shfmt
+          bash-language-server
+          shfmt
 
-        lazygit
+          lazygit
 
-        clang-tools
-        gcc
-        cmake-language-server
+          clang-tools
+          gcc
+          cmake-language-server
 
-        # For Makefile LSP
-        autotools-language-server
+          # For Makefile LSP
+          autotools-language-server
 
-        # Web
-        vtsls
-        vscode-langservers-extracted
-        tailwindcss-language-server
-        emmet-language-server
-        prettier
+          # Web
+          vtsls
+          vscode-langservers-extracted
+          tailwindcss-language-server
+          emmet-language-server
+          prettier
 
-        # Golang
-        go
-        go-tools
-        gomodifytags
-        gopls
+          # Golang
+          go
+          go-tools
+          gomodifytags
+          gopls
 
-        # Java (nvim-java downloads jdtls and its extensions as zips)
-        unzip
-      ];
+          # Java (nvim-java downloads jdtls and its extensions as zips)
+          unzip
+        ]
+        # Clipboard providers (macOS uses the built-in pbcopy/pbpaste)
+        ++ lib.optionals stdenv.hostPlatform.isLinux [
+          wl-clipboard
+          xclip
+        ];
 
       # Joining the whole derivations instead of just their `bin` keeps relative
       # symlinks (`bin/vtsls -> ../lib/...`) resolvable

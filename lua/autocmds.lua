@@ -59,3 +59,14 @@ vim.api.nvim_create_autocmd("LspProgress", {
         })
     end,
 })
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+    group = group "yank_to_clipboard",
+    desc = "Copy yanks to the system clipboard",
+    callback = function()
+        local ev = vim.v.event
+        if ev.operator == "y" and ev.regname == "" then
+            vim.fn.setreg("+", ev.regcontents, ev.regtype)
+        end
+    end,
+})

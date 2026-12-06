@@ -33,6 +33,16 @@ opt.ttimeoutlen = 0
 vim.opt.spell = true
 vim.opt.spelllang = { "en_us", "pt_br" }
 
+-- Over SSH, copy to the local machine's clipboard through the terminal (OSC 52)
+if vim.env.SSH_TTY then
+    local osc52 = require "vim.ui.clipboard.osc52"
+    vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = osc52.copy "+", ["*"] = osc52.copy "*" },
+        paste = { ["+"] = osc52.paste "+", ["*"] = osc52.paste "*" },
+    }
+end
+
 -- set cursor to default when leaving neovim
 vim.api.nvim_create_autocmd("VimLeave", {
     command = "set guicursor=a:ver25",
